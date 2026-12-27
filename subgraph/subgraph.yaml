@@ -1,0 +1,34 @@
+specVersion: 0.0.5
+schema:
+  file: ./schema.graphql
+dataSources:
+  - kind: ethereum
+    name: AutonomousProfitEngine
+    network: arbitrum-one
+    source:
+      address: "0x985287519965f3fF98064B1EbDE934B80b957659"
+      abi: AutonomousProfitEngine
+      startBlock: 24500000
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - ProfitSweptEvent
+        - ArbitrageExecution
+        - LiquidationExecution
+        - CircuitBreakerEvent
+        - EngineGlobalState
+      abis:
+        - name: AutonomousProfitEngine
+          file: ../out/AutonomousProfitEngine.sol/AutonomousProfitEngine.json
+      eventHandlers:
+        - event: ProfitSwept(indexed address,indexed address,uint256)
+          handler: handleProfitSwept
+        - event: ArbitrageCompleted(indexed address,uint256,uint256,uint256)
+          handler: handleArbitrageCompleted
+        - event: LiquidationHarvested(indexed address,indexed address,uint256,uint256)
+          handler: handleLiquidationHarvested
+        - event: CircuitBreakerTriggered(indexed string,uint256)
+          handler: handleCircuitBreakerTriggered
+      file: ./src/mapping.ts

@@ -1,0 +1,6 @@
+{
+  "name": "Institutional DeFi Quantitative Strategy Suite",
+  "description": "Enterprise-grade quantitative terminal for cross-chain delta-neutral arbitrage, algorithmic Morpho liquidity curation, LRT/AVS restaking yield stacking, and flash-loan liquidation harvesting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

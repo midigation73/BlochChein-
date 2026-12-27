@@ -1,0 +1,60 @@
+"""
+ Autonomous Profit Engine - The Graph & Goldsky Indexing Schema
+ Tracks real-time profit sweeps, flash arbitrage executions, liquidations, and circuit breaker events.
+"""
+
+type ProfitSweptEvent @entity(immutable: true) {
+  id: Bytes!
+  token: Bytes! # address
+  toColdVault: Bytes! # address
+  amount: BigInt! # uint256
+  amountUsd: BigDecimal
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type ArbitrageExecution @entity {
+  id: Bytes!
+  asset: Bytes! # address
+  borrowAmount: BigInt!
+  netProfit: BigInt!
+  netProfitUsd: BigDecimal!
+  gasUsed: BigInt!
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type LiquidationExecution @entity {
+  id: Bytes!
+  borrower: Bytes! # address
+  collateralAsset: Bytes! # address
+  debtCovered: BigInt!
+  netProfit: BigInt!
+  netProfitUsd: BigDecimal!
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type CircuitBreakerEvent @entity(immutable: true) {
+  id: Bytes!
+  reason: String!
+  metricValue: BigInt!
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type EngineGlobalState @entity {
+  id: ID! # "1"
+  totalProfitSweptUsd: BigDecimal!
+  totalArbitragesExecuted: BigInt!
+  totalLiquidationsHarvested: BigInt!
+  isPaused: Boolean!
+  consecutiveFailures: BigInt!
+  coldVaultAddress: Bytes!
+  botHotWalletAddress: Bytes!
+  lastUpdatedTimestamp: BigInt!
+}

@@ -1,0 +1,35 @@
+version: "3.9"
+
+services:
+  profit-engine-node:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: autonomous-profit-engine
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+      - "5055:5055"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - CHAIN_ID=42161
+      - NETWORK_NAME=arbitrum
+      - HTTP_RPC_URL=${HTTP_RPC_URL:-https://arb1.arbitrum.io/rpc}
+      - WS_RPC_URL=${WS_RPC_URL:-wss://arb1.arbitrum.io/ws}
+      - PRIVATE_RELAY_RPC_URL=${PRIVATE_RELAY_RPC_URL:-https://relay.flashbots.net}
+      - SAFE_COLD_VAULT_ADDRESS=${SAFE_COLD_VAULT_ADDRESS:-0x111111125434b319222CdBf7C26125be0946527F}
+      - BOT_HOT_WALLET_ADDRESS=${BOT_HOT_WALLET_ADDRESS:-0x4444444000000000000000000000000000004444}
+      - MIN_BOT_GAS_THRESHOLD_WEI=50000000000000000 # 0.05 ETH
+      - MIN_PROFIT_USD=50.0
+      - MAX_SLIPPAGE_BPS=30
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "5"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/engine/status"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
